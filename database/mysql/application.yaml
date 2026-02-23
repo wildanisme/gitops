@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mysql
+  namespace: devops-tools
+spec:
+  project: default
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: mysql
+    targetRevision: "*"
+    helm:
+      releaseName: mysql
+      values: |
+        global:
+          security:
+            allowInsecureImages: true
+        image:
+          registry: docker.io
+          repository: bitnamilegacy/mysql
+        auth:
+          rootPassword: "@Wildanisme19021998"
+          username: wildanisme
+          password: "@Wildanisme19021998"
+          database: app
+        volumePermissions:
+          image:
+            registry: docker.io
+            repository: bitnamilegacy/os-shell
+        metrics:
+          image:
+            registry: docker.io
+            repository: bitnamilegacy/mysqld-exporter
+        primary:
+          service:
+            ports:
+              mysql: 3306
+          persistence:
+            enabled: true
+            size: 20Gi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: database
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

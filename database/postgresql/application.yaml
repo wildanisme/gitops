@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: postgresql
+  namespace: devops-tools
+spec:
+  project: default
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: postgresql
+    targetRevision: "*"
+    helm:
+      releaseName: postgresql
+      values: |
+        global:
+          security:
+            allowInsecureImages: true
+        image:
+          registry: docker.io
+          repository: bitnamilegacy/postgresql
+          tag: "17"
+        auth:
+          username: wildansime
+          password: "@Wildanisme19021998"
+          database: app
+          postgresPassword: "@Wildanisme19021998"
+        volumePermissions:
+          image:
+            registry: docker.io
+            repository: bitnamilegacy/os-shell
+        metrics:
+          image:
+            registry: docker.io
+            repository: bitnamilegacy/postgres-exporter
+        primary:
+          service:
+            ports:
+              postgresql: 5432
+          persistence:
+            enabled: true
+            size: 20Gi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: database
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
