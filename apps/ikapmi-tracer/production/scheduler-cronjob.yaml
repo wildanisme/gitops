@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ikapmi-tracer-scheduler
+  namespace: ikapmi-tracer-production
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: scheduler
+              image: ghcr.io/your-org/ikapmi-tracer-web:production
+              imagePullPolicy: IfNotPresent
+              envFrom:
+                - configMapRef:
+                    name: ikapmi-tracer-config
+                - secretRef:
+                    name: ikapmi-tracer-secrets
+              command: ["php", "artisan", "schedule:run"]

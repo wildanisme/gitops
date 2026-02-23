@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ikapmi-tracer-worker
+  namespace: ikapmi-tracer-production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ikapmi-tracer-worker
+  template:
+    metadata:
+      labels:
+        app: ikapmi-tracer-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/your-org/ikapmi-tracer-web:production
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: ikapmi-tracer-config
+            - secretRef:
+                name: ikapmi-tracer-secrets
+          command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=90"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 512Mi

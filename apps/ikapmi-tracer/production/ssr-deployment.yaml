@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ikapmi-tracer-ssr
+  namespace: ikapmi-tracer-production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ikapmi-tracer-ssr
+  template:
+    metadata:
+      labels:
+        app: ikapmi-tracer-ssr
+    spec:
+      containers:
+        - name: ssr
+          image: ghcr.io/your-org/ikapmi-tracer-ssr:production
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 13714
+          envFrom:
+            - configMapRef:
+                name: ikapmi-tracer-config
+            - secretRef:
+                name: ikapmi-tracer-secrets
+          command: ["node", "bootstrap/ssr/ssr.js"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi

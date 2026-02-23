@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ikapmi-tracer-config
+  namespace: ikapmi-tracer-staging
+data:
+  APP_NAME: "Ikapmi Tracer"
+  APP_ENV: "staging"
+  APP_DEBUG: "false"
+  APP_URL: "https://ikapmi-staging.wildanisme.com"
+  LOG_CHANNEL: "stderr"
+  LOG_LEVEL: "info"
+  DB_CONNECTION: "pgsql"
+  DB_HOST: "postgresql.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_DATABASE: "app"
+  INERTIA_SSR_ENABLED: "true"
+  INERTIA_SSR_URL: "http://ikapmi-tracer-ssr:13714"
+  REDIS_HOST: "ikapmi-tracer-redis"
+  REDIS_PORT: "6379"
+  CACHE_DRIVER: "redis"
+  SESSION_DRIVER: "redis"
+  QUEUE_CONNECTION: "redis"

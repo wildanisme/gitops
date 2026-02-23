@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ikapmi-tracer-staging
+  namespace: devops-tools
+spec:
+  project: default
+  source:
+    repoURL: REPLACE_WITH_YOUR_GITOPS_REPO
+    targetRevision: HEAD
+    path: apps/ikapmi-tracer/staging
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ikapmi-tracer-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

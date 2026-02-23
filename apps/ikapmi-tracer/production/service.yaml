@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ikapmi-tracer-web
+  namespace: ikapmi-tracer-production
+spec:
+  type: ClusterIP
+  selector:
+    app: ikapmi-tracer-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
